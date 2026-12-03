@@ -11,7 +11,9 @@ export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
   const payload = await response.json();
 
   if (!response.ok || payload.success === false) {
-    throw new Error(payload.error?.message || `Request failed with status ${response.status}.`);
+    const error = new Error(payload.error?.message || `Request failed with status ${response.status}.`);
+    error.status = response.status;
+    throw error;
   }
 
   if (payload.success !== true || !Object.hasOwn(payload, 'data')) {
