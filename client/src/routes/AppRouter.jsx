@@ -1,15 +1,21 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { SiteLayout } from '@/components/layout';
-import ProtectedRoute from '@/components/ProtectedRoute';
-import { FoundationPreview } from '@/pages/FoundationPreview';
-import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
+import { HomePage } from '@/pages/HomePage';
+import { AboutPage } from '@/pages/AboutPage';
+import { StoryPage } from '@/pages/StoryPage';
+import { ServicesPage } from '@/pages/ServicesPage';
+import { WorkPage } from '@/pages/WorkPage';
+import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
+import { ContactPage } from '@/pages/ContactPage';
 import { NotFound } from '@/pages/NotFound';
-import LoginPage from '@/pages/admin/LoginPage';
-import AdminDashboard from '@/pages/admin/AdminDashboard';
+import { ROUTES } from '@/lib/routes';
+import { AdminLoginPage } from '@/pages/AdminLoginPage';
+import { AdminDashboardPage } from '@/pages/AdminDashboardPage';
+import { ProtectedAdminLayout } from '@/components/admin/ProtectedAdminLayout';
 
 /**
- * Centralized React Router configuration combining public SiteLayout routes and Admin auth routes.
+ * Centralized React Router configuration using the shared SiteLayout and PageTransition.
  */
 export function AppRouter() {
   const location = useLocation();
@@ -18,85 +24,20 @@ export function AppRouter() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route element={<SiteLayout />}>
-          <Route path="/" element={<FoundationPreview />} />
-          <Route
-            path="/about"
-            element={
-              <RoutePlaceholder
-                eyebrow="Studio Identity"
-                title="About"
-                highlight="The Angaar Labs"
-                description="Studio identity, mission, values, capabilities, and culture route shell."
-                issueLabel="Ready for Issue #3"
-              />
-            }
-          />
-          <Route
-            path="/story"
-            element={
-              <RoutePlaceholder
-                eyebrow="Milestones"
-                title="Our"
-                highlight="Story"
-                description="Timeline, studio evolution, and engineering philosophy route shell."
-                issueLabel="Ready for Issue #3"
-              />
-            }
-          />
-          <Route
-            path="/services"
-            element={
-              <RoutePlaceholder
-                eyebrow="Capabilities"
-                title="Services &"
-                highlight="Craft"
-                description="Web design, e-commerce, CRM portals, branding, and maintenance route shell."
-                issueLabel="Ready for Issue #3"
-              />
-            }
-          />
-          <Route
-            path="/work"
-            element={
-              <RoutePlaceholder
-                eyebrow="Portfolio"
-                title="Selected"
-                highlight="Work"
-                description="Industry-filtered published portfolio grid route shell."
-                issueLabel="Ready for Issue #5"
-              />
-            }
-          />
-          <Route
-            path="/work/:slug"
-            element={
-              <RoutePlaceholder
-                eyebrow="Case Study"
-                title="Project"
-                highlight="Deep Dive"
-                description="Dynamic case study detail view for published projects."
-                issueLabel="Ready for Issue #5"
-              />
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <RoutePlaceholder
-                eyebrow="Start a Conversation"
-                title="Contact"
-                highlight="Angaar Labs"
-                description="Enquiry workflow and verified studio contact details route shell."
-                issueLabel="Ready for Issue #3 / #6"
-              />
-            }
-          />
-          <Route path="*" element={<NotFound />} />
+          <Route path={ROUTES.HOME} element={<HomePage />} />
+          <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+          <Route path={ROUTES.STORY} element={<StoryPage />} />
+          <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
+          <Route path={ROUTES.WORK} element={<WorkPage />} />
+          <Route path={ROUTES.PROJECT} element={<ProjectDetailPage />} />
+          <Route path={ROUTES.CONTACT} element={<ContactPage />} />
         </Route>
-
-        <Route path="/admin/login" element={<LoginPage />} />
-        <Route element={<ProtectedRoute />}>
-          <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route element={<ProtectedAdminLayout />}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+        </Route>
+        <Route element={<SiteLayout />}>
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </AnimatePresence>

@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { FOOTER_NAV, SITE_META } from '@/lib/constants';
 import { Container } from '@/components/ui/Container';
 import { Badge } from '@/components/ui/Badge';
 import { BrandLogo } from './BrandLogo';
-
-const CURRENT_YEAR = new Date().getFullYear();
 
 function FooterColumn({ title, links }) {
   return (
@@ -33,6 +31,8 @@ function FooterColumn({ title, links }) {
  * Global studio footer with structured navigation, availability status, and contact CTA.
  */
 export function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="relative border-t border-smoke/10 bg-surface-subtle">
       <div
@@ -53,13 +53,6 @@ export function Footer() {
               </Badge>
             </div>
             <div className="flex flex-col gap-2 pt-1 text-sm text-stone-light">
-              <a
-                href={`mailto:${SITE_META.email}`}
-                className="inline-flex items-center gap-2 text-ash hover:text-smoke transition-colors duration-fast w-fit rounded-sm focus-visible:outline-none focus-visible:shadow-focus"
-              >
-                <Mail className="h-4 w-4 text-ember" aria-hidden="true" />
-                <span>{SITE_META.email}</span>
-              </a>
               <span className="inline-flex items-center gap-2 text-ash">
                 <MapPin className="h-4 w-4 text-ember" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
@@ -76,7 +69,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-smoke/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-stone-muted">
           <p>
-            © {CURRENT_YEAR} {SITE_META.name}. Crafted with precision &amp; ember.
+            © {currentYear} {SITE_META.name}. Crafted with precision &amp; ember.
           </p>
 
           <div className="flex items-center gap-5">
@@ -86,12 +79,6 @@ export function Footer() {
             >
               <span>Let's build together</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/admin/login"
-              className="text-stone-muted hover:text-ash transition-colors duration-fast rounded-sm focus-visible:outline-none focus-visible:shadow-focus"
-            >
-              Studio Admin
             </Link>
           </div>
         </div>

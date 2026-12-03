@@ -1,15 +1,16 @@
-import app from './app.js';
 import { connectDatabase } from './config/database.js';
-import { env } from './config/env.js';
+import { env, validateEnv } from './config/env.js';
+import app from './app.js';
 
-async function start() {
+async function startServer() {
+  validateEnv();
   await connectDatabase();
-  app.listen(env.PORT, () => {
-    console.log(`Angaar Labs API listening on port ${env.PORT}`);
+  app.listen(env.port, () => {
+    console.log(`Angaar Labs API listening on port ${env.port}.`);
   });
 }
 
-start().catch((error) => {
-  console.error('Server startup failed:', error.message);
-  process.exit(1);
+startServer().catch((error) => {
+  console.error('Unable to start the Angaar Labs API:', error);
+  process.exitCode = 1;
 });
