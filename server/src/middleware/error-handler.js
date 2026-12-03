@@ -6,9 +6,9 @@ export function notFoundHandler(_request, response) {
 }
 
 export function errorHandler(error, _request, response, _next) {
-  console.error(error);
   const isInvalidJson = error.type === 'entity.parse.failed';
   const status = isInvalidJson ? 400 : error.statusCode || 500;
+  if (status >= 500) console.error(error);
   const message = isInvalidJson
     ? 'Invalid JSON request body.'
     : status < 500
