@@ -6,6 +6,7 @@ import { AboutPage } from '@/pages/AboutPage';
 import { StoryPage } from '@/pages/StoryPage';
 import { ServicesPage } from '@/pages/ServicesPage';
 import { WorkPage } from '@/pages/WorkPage';
+import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
 import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
 import { NotFound } from '@/pages/NotFound';
 import { ROUTES } from '@/lib/routes';
@@ -25,18 +26,7 @@ export function AppRouter() {
           <Route path={ROUTES.STORY} element={<StoryPage />} />
           <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
           <Route path={ROUTES.WORK} element={<WorkPage />} />
-          <Route
-            path={ROUTES.PROJECT}
-            element={
-              <RoutePlaceholder
-                eyebrow="Case Study"
-                title="Project"
-                highlight="Deep Dive"
-                description="Dynamic case study detail view for published projects."
-                issueLabel="Ready for Issue #5"
-              />
-            }
-          />
+          <Route path={ROUTES.PROJECT} element={<ProjectDetailPage />} />
           <Route
             path={ROUTES.CONTACT}
             element={
