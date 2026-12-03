@@ -1,40 +1,58 @@
+import { cn } from '@/lib/cn';
+
 const VARIANT_CLASSES = {
-  default: 'bg-surface-elevated text-smoke border-border',
-  industry: 'bg-ember/15 text-flame border-ember/30',
-  category: 'bg-surface-elevated text-ash border-border-subtle',
-  tech: 'bg-charcoal text-smoke/90 border-border font-mono',
-  status: 'bg-gold/15 text-gold border-gold/30',
-  success: 'bg-status-success/15 text-status-success border-status-success/30',
-  warning: 'bg-status-warning/15 text-status-warning border-status-warning/30',
-  error: 'bg-status-error/15 text-status-error border-status-error/30',
+  default: 'bg-surface-elevated text-stone-light border-smoke/15',
+  ember: 'bg-ember/15 text-flame border-ember/40',
+  gold: 'bg-gold/15 text-gold border-gold/35',
+  outline: 'bg-transparent text-ash border-smoke/20',
+  success: 'bg-status-success/15 text-status-success border-status-success/35',
+  danger: 'bg-status-danger/15 text-status-danger border-status-danger/35',
 };
 
 const SIZE_CLASSES = {
-  sm: 'px-2.5 py-0.5 text-xs',
-  md: 'px-3 py-1 text-xs sm:text-sm',
+  sm: 'px-2.5 py-0.5 text-xs gap-1.5',
+  md: 'px-3 py-1 text-xs sm:text-sm gap-2',
 };
 
 /**
- * Compact label for industries, service categories, project tech stacks, and statuses.
+ * Status, industry, and eyebrow pill badge component.
  */
-export default function Badge({
+export function Badge({
   variant = 'default',
   size = 'sm',
-  icon: Icon,
-  className = '',
+  dot = false,
+  className,
   children,
-  ...rest
+  ...props
 }) {
-  const variantClass = VARIANT_CLASSES[variant] || VARIANT_CLASSES.default;
-  const sizeClass = SIZE_CLASSES[size] || SIZE_CLASSES.sm;
-
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border font-medium leading-none tracking-wide ${variantClass} ${sizeClass} ${className}`.trim()}
-      {...rest}
+      className={cn(
+        'inline-flex items-center rounded-full border font-medium tracking-wide transition-colors duration-fast',
+        VARIANT_CLASSES[variant] || VARIANT_CLASSES.default,
+        SIZE_CLASSES[size] || SIZE_CLASSES.sm,
+        className
+      )}
+      {...props}
     >
-      {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-      <span>{children}</span>
+      {dot && (
+        <span
+          className={cn(
+            'h-1.5 w-1.5 rounded-full shrink-0',
+            variant === 'gold'
+              ? 'bg-gold'
+              : variant === 'success'
+                ? 'bg-status-success'
+                : variant === 'danger'
+                  ? 'bg-status-danger'
+                  : 'bg-ember'
+          )}
+          aria-hidden="true"
+        />
+      )}
+      {children}
     </span>
   );
 }
+
+export default Badge;

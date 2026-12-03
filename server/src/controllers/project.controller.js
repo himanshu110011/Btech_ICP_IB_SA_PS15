@@ -1,66 +1,79 @@
-import {
-  listPublishedProjects,
-  getPublishedProjectBySlug,
-} from '../services/project.service.js';
-import {
-  listProjectsQuerySchema,
-  projectSlugParamSchema,
-} from '../validators/project.validator.js';
+import { HttpError } from '../lib/http-error.js';
+import { PROJECT_INDUSTRIES, Project } from '../models/project.model.js';
 
-const httpError = (statusCode, message, code, extra = {}) => {
-  const err = new Error(message);
-  err.statusCode = statusCode;
-  err.code = code;
-  return Object.assign(err, extra);
-};
-
-export async function getProjects(req, res, next) {
-  try {
-    const parsed = listProjectsQuerySchema.safeParse(req.query);
-
-    if (!parsed.success) {
-      throw httpError(400, 'Invalid query parameters', 'VALIDATION_ERROR', {
-        issues: parsed.error.issues.map((i) => ({
-          field: i.path.join('.') || 'query',
-          message: i.message,
-        })),
-      });
-    }
-
-    const { projects, pagination } = await listPublishedProjects(parsed.data);
-
-    return res.status(200).json({
-      success: true,
-      message: 'Projects retrieved successfully',
-      data: { projects, pagination },
-    });
-  } catch (err) {
-    return next(err);
+function parsePositiveInteger(value, name, defaultValue, maximum = Number.MAX_SAFE_INTEGER) {
+  if (value === undefined) return defaultValue;
+  if (!/^[1-9]\d*$/.test(value)) {
+    throw new HttpError(400, `${name} must be a positive integer.`);
   }
+
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed > maximum) {
+    throw new HttpError(400, `${name} must be no greater than ${maximum}.`);
+  }
+
+  return parsed;
 }
 
-export async function getProjectBySlug(req, res, next) {
-  try {
-    const parsed = projectSlugParamSchema.safeParse(req.params);
+export function parseProjectListQuery(query) {
+  const page = parsePositiveInteger(query.page, 'page', 1);
+  const limit = parsePositiveInteger(query.limit, 'limit', 12, 100);
+  const filter = { isPublished: true };
 
-    // Malformed slugs are treated as "not found" so we never reveal
-    // whether a project exists or is just unpublished.
-    if (!parsed.success) {
-      throw httpError(404, 'Project not found', 'PROJECT_NOT_FOUND');
+  if (query.industry && query.industry !== 'ALL') {
+    if (!PROJECT_INDUSTRIES.includes(query.industry)) {
+      throw new HttpError(400, 'industry must be one of the supported industry values.');
     }
-
-    const project = await getPublishedProjectBySlug(parsed.data.slug);
-
-    if (!project) {
-      throw httpError(404, 'Project not found', 'PROJECT_NOT_FOUND');
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: 'Project retrieved successfully',
-      data: { project },
-    });
-  } catch (err) {
-    return next(err);
+    filter.industry = query.industry;
   }
+
+  if (query.featured !== undefined) {
+    if (query.featured !== 'true' && query.featured !== 'false') {
+      throw new HttpError(400, 'featured must be true or false.');
+    }
+    filter.featured = query.featured === 'true';
+  }
+
+  return { filter, page, limit };
+}
+
+export async function listProjects(request, response) {
+  const { filter, page, limit } = parseProjectListQuery(request.query);
+  const [projects, total] = await Promise.all([
+    Project.find(filter)
+      .sort({ featured: -1, createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .lean(),
+    Project.countDocuments(filter),
+  ]);
+
+  response.json({
+    success: true,
+    data: {
+      projects,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    },
+  });
+}
+
+export async function getProjectBySlug(request, response) {
+  const project = await Project.findOne({
+    slug: request.params.slug,
+    isPublished: true,
+  }).lean();
+
+  if (!project) {
+    throw new HttpError(404, 'Project not found.');
+  }
+
+  response.json({
+    success: true,
+    data: { project },
+  });
 }
