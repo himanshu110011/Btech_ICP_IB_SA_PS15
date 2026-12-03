@@ -5,3 +5,5 @@ export { SectionHeading } from './SectionHeading';
 export { Container } from './Container';
 export { Field, Input, Textarea, Select } from './Field';
 export { Skeleton, SkeletonCard } from './Skeleton';
+export { PageHero } from './PageHero';
+export { CTASection } from './CTASection';
