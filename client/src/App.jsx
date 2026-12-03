@@ -1,13 +1,15 @@
 import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
-import { AppRouter } from './routes/AppRouter';
+import { AppRouter } from '@/routes/AppRouter';
+import { AuthProvider } from '@/context/AuthContext';
 
-export default function App() {
+export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AuthProvider>
         <AppRouter />
       </AuthProvider>
     </BrowserRouter>
   );
 }
+
+export default App;

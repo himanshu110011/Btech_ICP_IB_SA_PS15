@@ -12,14 +12,13 @@ import { MobileMenu } from './MobileMenu';
  * Sticky global navigation bar with active link states and mobile drawer trigger.
  */
 export function Navbar() {
-  const [openPathname, setOpenPathname] = useState(null);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { pathname } = useLocation();
-  const isMobileOpen = openPathname === pathname;
 
-  const closeMobileMenu = () => setOpenPathname(null);
-  const toggleMobileMenu = () =>
-    setOpenPathname((prev) => (prev === pathname ? null : pathname));
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -90,7 +89,7 @@ export function Navbar() {
 
             <button
               type="button"
-              onClick={toggleMobileMenu}
+              onClick={() => setIsMobileOpen((prev) => !prev)}
               aria-expanded={isMobileOpen}
               aria-controls="mobile-navigation"
               aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -106,7 +105,7 @@ export function Navbar() {
         </Container>
       </header>
 
-      <MobileMenu isOpen={isMobileOpen} onClose={closeMobileMenu} />
+      <MobileMenu isOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} />
     </>
   );
 }

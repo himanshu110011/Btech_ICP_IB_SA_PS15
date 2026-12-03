@@ -142,4 +142,12 @@
   --transition-fast: 150ms var(--ease-angaar);
   --transition-base: 250ms var(--ease-angaar);
   --transition-slow: 500ms var(--ease-angaar);
+
+  /* --- Z-index Layers --- */
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-navbar: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-toast: 70;
 }

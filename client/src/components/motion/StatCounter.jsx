@@ -12,7 +12,12 @@ export function StatCounter({ value, prefix = '', suffix = '', duration = 1.2, c
   const [displayValue, setDisplayValue] = useState(prefersReducedMotion ? value : 0);
 
   useEffect(() => {
-    if (prefersReducedMotion || !isInView) {
+    if (prefersReducedMotion) {
+      setDisplayValue(value);
+      return undefined;
+    }
+
+    if (!isInView) {
       return undefined;
     }
 
@@ -27,12 +32,10 @@ export function StatCounter({ value, prefix = '', suffix = '', duration = 1.2, c
     return () => controls.stop();
   }, [isInView, prefersReducedMotion, value, duration]);
 
-  const renderedValue = prefersReducedMotion ? value : displayValue;
-
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {renderedValue}
+      {displayValue}
       {suffix}
     </span>
   );
