@@ -27,7 +27,7 @@ test('contact endpoint rejects invalid enquiries before database persistence', a
   assert.equal(response.status, 400);
   assert.deepEqual(await response.json(), {
     success: false,
-    error: { message: 'email must be a valid email address.' },
+    error: { code: 'VALIDATION_ERROR', message: 'email must be a valid email address.' },
   });
 });
 
@@ -41,6 +41,6 @@ test('contact endpoint rejects malformed JSON with the shared API error format',
   assert.equal(response.status, 400);
   assert.deepEqual(await response.json(), {
     success: false,
-    error: { message: 'Invalid JSON request body.' },
+    error: { code: 'VALIDATION_ERROR', message: 'Invalid JSON request body.' },
   });
 });
