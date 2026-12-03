@@ -4,6 +4,7 @@ import { SiteLayout } from '@/components/layout';
 import { FoundationPreview } from '@/pages/FoundationPreview';
 import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
 import { NotFound } from '@/pages/NotFound';
+import { ROUTES } from '@/lib/routes';
 
 /**
  * Centralized React Router configuration using the shared SiteLayout and PageTransition.
@@ -15,9 +16,9 @@ export function AppRouter() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route element={<SiteLayout />}>
-          <Route path="/" element={<FoundationPreview />} />
+          <Route path={ROUTES.HOME} element={<FoundationPreview />} />
           <Route
-            path="/about"
+            path={ROUTES.ABOUT}
             element={
               <RoutePlaceholder
                 eyebrow="Studio Identity"
@@ -29,7 +30,7 @@ export function AppRouter() {
             }
           />
           <Route
-            path="/story"
+            path={ROUTES.STORY}
             element={
               <RoutePlaceholder
                 eyebrow="Milestones"
@@ -41,7 +42,7 @@ export function AppRouter() {
             }
           />
           <Route
-            path="/services"
+            path={ROUTES.SERVICES}
             element={
               <RoutePlaceholder
                 eyebrow="Capabilities"
@@ -53,7 +54,7 @@ export function AppRouter() {
             }
           />
           <Route
-            path="/work"
+            path={ROUTES.WORK}
             element={
               <RoutePlaceholder
                 eyebrow="Portfolio"
@@ -65,7 +66,7 @@ export function AppRouter() {
             }
           />
           <Route
-            path="/work/:slug"
+            path={ROUTES.PROJECT}
             element={
               <RoutePlaceholder
                 eyebrow="Case Study"
@@ -77,7 +78,7 @@ export function AppRouter() {
             }
           />
           <Route
-            path="/contact"
+            path={ROUTES.CONTACT}
             element={
               <RoutePlaceholder
                 eyebrow="Start a Conversation"
@@ -89,7 +90,7 @@ export function AppRouter() {
             }
           />
           <Route
-            path="/admin/login"
+            path={ROUTES.ADMIN_LOGIN}
             element={
               <RoutePlaceholder
                 eyebrow="Studio Access"

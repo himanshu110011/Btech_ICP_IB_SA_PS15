@@ -1,3 +1,5 @@
+import { ROUTES } from './routes';
+
 export const SITE_META = {
   name: 'The Angaar Labs',
   shortName: 'Angaar Labs',
@@ -8,31 +10,31 @@ export const SITE_META = {
 };
 
 export const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Story', to: '/story' },
-  { label: 'Services', to: '/services' },
-  { label: 'Work', to: '/work' },
+  { label: 'Home', to: ROUTES.HOME },
+  { label: 'About', to: ROUTES.ABOUT },
+  { label: 'Story', to: ROUTES.STORY },
+  { label: 'Services', to: ROUTES.SERVICES },
+  { label: 'Work', to: ROUTES.WORK },
 ];
 
 export const FOOTER_NAV = {
   studio: [
-    { label: 'Home', to: '/' },
-    { label: 'About Us', to: '/about' },
-    { label: 'Our Story', to: '/story' },
-    { label: 'Contact', to: '/contact' },
+    { label: 'Home', to: ROUTES.HOME },
+    { label: 'About Us', to: ROUTES.ABOUT },
+    { label: 'Our Story', to: ROUTES.STORY },
+    { label: 'Contact', to: ROUTES.CONTACT },
   ],
   capabilities: [
-    { label: 'Web Design & Engineering', to: '/services' },
-    { label: 'E-Commerce Platforms', to: '/services' },
-    { label: 'Custom CRM & Portals', to: '/services' },
-    { label: 'Selected Work', to: '/work' },
+    { label: 'Web Design & Engineering', to: ROUTES.SERVICES },
+    { label: 'E-Commerce Platforms', to: ROUTES.SERVICES },
+    { label: 'Custom CRM & Portals', to: ROUTES.SERVICES },
+    { label: 'Selected Work', to: ROUTES.WORK },
   ],
   industries: [
-    { label: 'Real Estate', to: '/work?industry=REAL_ESTATE' },
-    { label: 'Cafes & Hospitality', to: '/work?industry=CAFE' },
-    { label: 'Clothing & D2C', to: '/work?industry=CLOTHING' },
-    { label: 'Healthcare & CRM', to: '/work?industry=HEALTHCARE' },
+    { label: 'Real Estate', to: `${ROUTES.WORK}?industry=REAL_ESTATE` },
+    { label: 'Cafes & Hospitality', to: `${ROUTES.WORK}?industry=CAFE` },
+    { label: 'Clothing & D2C', to: `${ROUTES.WORK}?industry=CLOTHING` },
+    { label: 'Healthcare & CRM', to: `${ROUTES.WORK}?industry=HEALTHCARE` },
   ],
 };
 
