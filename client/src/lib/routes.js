@@ -6,7 +6,6 @@ export const ROUTES = {
   WORK: '/work',
   PROJECT: '/work/:slug',
   CONTACT: '/contact',
-  ADMIN_LOGIN: '/admin/login',
 };
 
 export function projectPath(slug) {
