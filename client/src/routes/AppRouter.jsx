@@ -7,6 +7,7 @@ import { StoryPage } from '@/pages/StoryPage';
 import { ServicesPage } from '@/pages/ServicesPage';
 import { WorkPage } from '@/pages/WorkPage';
 import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
+import { ContactPage } from '@/pages/ContactPage';
 import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
 import { NotFound } from '@/pages/NotFound';
 import { ROUTES } from '@/lib/routes';
@@ -27,18 +28,7 @@ export function AppRouter() {
           <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
           <Route path={ROUTES.WORK} element={<WorkPage />} />
           <Route path={ROUTES.PROJECT} element={<ProjectDetailPage />} />
-          <Route
-            path={ROUTES.CONTACT}
-            element={
-              <RoutePlaceholder
-                eyebrow="Start a Conversation"
-                title="Contact"
-                highlight="Angaar Labs"
-                description="Enquiry workflow and verified studio contact details route shell."
-                issueLabel="Ready for Issue #3 / #6"
-              />
-            }
-          />
+          <Route path={ROUTES.CONTACT} element={<ContactPage />} />
           <Route
             path={ROUTES.ADMIN_LOGIN}
             element={
