@@ -1,7 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { SiteLayout } from '@/components/layout';
-import { FoundationPreview } from '@/pages/FoundationPreview';
+import { HomePage } from '@/pages/HomePage';
 import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
 import { NotFound } from '@/pages/NotFound';
 import { ROUTES } from '@/lib/routes';
@@ -16,7 +16,7 @@ export function AppRouter() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route element={<SiteLayout />}>
-          <Route path={ROUTES.HOME} element={<FoundationPreview />} />
+          <Route path={ROUTES.HOME} element={<HomePage />} />
           <Route
             path={ROUTES.ABOUT}
             element={
