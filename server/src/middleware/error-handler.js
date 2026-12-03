@@ -7,9 +7,13 @@ export function notFoundHandler(_request, response) {
 
 export function errorHandler(error, _request, response, _next) {
   console.error(error);
-  const status = error.type === 'entity.parse.failed' ? 400 : error.statusCode || 500;
-  const message =
-    status === 400 ? 'Invalid JSON request body.' : status < 500 ? error.message : 'Internal server error.';
+  const isInvalidJson = error.type === 'entity.parse.failed';
+  const status = isInvalidJson ? 400 : error.statusCode || 500;
+  const message = isInvalidJson
+    ? 'Invalid JSON request body.'
+    : status < 500
+      ? error.message
+      : 'Internal server error.';
 
   response.status(status).json({
     success: false,

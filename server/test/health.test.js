@@ -36,3 +36,13 @@ test('unknown API routes return a consistent not-found response', async () => {
     error: { message: 'Route not found.' },
   });
 });
+
+test('project list rejects unsupported industries without querying MongoDB', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/projects?industry=UNSUPPORTED`);
+
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), {
+    success: false,
+    error: { message: 'industry must be one of the supported industry values.' },
+  });
+});
