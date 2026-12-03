@@ -23,6 +23,16 @@ test('health endpoint returns the API status envelope', async () => {
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     success: true,
-    data: { status: 'ok' },
+    data: { status: 'ok', database: 'disconnected' },
+  });
+});
+
+test('unknown API routes return a consistent not-found response', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/missing`);
+
+  assert.equal(response.status, 404);
+  assert.deepEqual(await response.json(), {
+    success: false,
+    error: { message: 'Route not found.' },
   });
 });
