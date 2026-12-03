@@ -1,0 +1,106 @@
+/**
+ * The Angaar Labs — Centralized Design Tokens
+ * Single source of truth for colors, typography, spacing, radii, shadows, and motion.
+ * Consumed directly via CSS custom properties and mapped into Tailwind CSS.
+ */
+
+:root {
+  /* -------------------------------------------------------------------------
+   * Brand & Surface Colors (Dark-first Ember Palette)
+   * ------------------------------------------------------------------------- */
+  --color-bg-base: #0c0a09; /* Charcoal */
+  --color-bg-surface: #1a1614; /* Surface */
+  --color-bg-surface-elevated: #241e1b; /* Elevated / Hover Surface */
+  --color-bg-surface-subtle: #141110; /* Subtle section contrast */
+
+  --color-primary: #f2660a; /* Ember */
+  --color-primary-hover: #ff8a1e; /* Flame */
+  --color-primary-active: #d95706; /* Pressed Ember */
+  --color-accent-gold: #facc15; /* Gold Spark */
+  --color-ember-glow: #7c2d12; /* Deep Ember Glow */
+
+  --color-text-primary: #f5f5f4; /* Smoke White */
+  --color-text-muted: #a8a29e; /* Ash */
+  --color-text-on-primary: #0c0a09; /* High-contrast ink on #F2660A (>= 4.5:1) */
+
+  --color-border-subtle: rgba(245, 245, 244, 0.1);
+  --color-border-default: rgba(245, 245, 244, 0.18);
+  --color-border-accent: rgba(242, 102, 10, 0.5);
+
+  /* Semantic Status Colors */
+  --color-status-success: #22c55e;
+  --color-status-warning: #facc15;
+  --color-status-error: #ef4444;
+  --color-status-info: #38bdf8;
+
+  /* -------------------------------------------------------------------------
+   * Typography
+   * ------------------------------------------------------------------------- */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Scale: 12 / 14 / 16 / 20 / 28 / 40 / 64 / 96px */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.25rem; /* 20px */
+  --text-xl: 1.75rem; /* 28px */
+  --text-2xl: 2.5rem; /* 40px */
+  --text-3xl: 4rem; /* 64px */
+  --text-4xl: 6rem; /* 96px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* -------------------------------------------------------------------------
+   * Spacing Scale (8-point rhythm: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128px)
+   * ------------------------------------------------------------------------- */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-24: 6rem; /* 96px */
+  --space-32: 8rem; /* 128px */
+
+  /* -------------------------------------------------------------------------
+   * Border Radius (8 / 16 / 24px family)
+   * ------------------------------------------------------------------------- */
+  --radius-sm: 0.5rem; /* 8px */
+  --radius-md: 1rem; /* 16px */
+  --radius-lg: 1.5rem; /* 24px */
+  --radius-full: 9999px;
+
+  /* -------------------------------------------------------------------------
+   * Layout & Breakpoint Reference
+   * Breakpoints (configured in tailwind.config.js):
+   * xs: 360px | mobile: 390px | sm: 640px | md: 768px | lg: 1024px | xl: 1280px | 2xl: 1440px
+   * ------------------------------------------------------------------------- */
+  --container-max-width: 1280px;
+  --container-narrow-width: 960px;
+  --container-wide-width: 1400px;
+
+  /* -------------------------------------------------------------------------
+   * Warm Ember Shadows & Glows
+   * ------------------------------------------------------------------------- */
+  --shadow-ember-sm: 0 0 16px rgba(242, 102, 10, 0.22);
+  --shadow-ember-md: 0 8px 28px -6px rgba(242, 102, 10, 0.32);
+  --shadow-ember-lg: 0 16px 48px -12px rgba(124, 45, 18, 0.55);
+  --shadow-surface: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+
+  /* -------------------------------------------------------------------------
+   * Transitions & Focus
+   * ------------------------------------------------------------------------- */
+  --ease-ember: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-ember);
+  --transition-base: 250ms var(--ease-ember);
+  --transition-slow: 450ms var(--ease-ember);
+
+  --focus-ring-color: var(--color-primary-hover);
+  --focus-ring-offset: 2px;
+}

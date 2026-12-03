@@ -1,14 +1,18 @@
-"# The Angaar Labs Website
+# Angaar Labs
 
-## Project API
+Monorepo foundation for the Angaar Labs React, Express, and MongoDB application.
 
-The backend is in `server/` and exposes the public project API at
-`/api/v1/projects`. It requires Node.js and MongoDB.
+## Structure
 
-1. Run `npm install` from the repository root.
-2. Copy `server/.env.example` to `server/.env` and set `MONGODB_URI`.
-3. Start the API with `npm start --workspace=server`.
-4. Run `npm run seed:projects` to add development-only sample concepts.
-5. Run `npm test` for the backend tests.
+- `client/`: React + Vite + Tailwind frontend
+- `server/`: Node.js + Express + Mongoose backend
+- `docs/API.md`: API contract (auth + projects)
 
-See [docs/API.md](docs/API.md) for the public API contract and response fields."
+## Setup
+
+1. Copy `server/.env.example` to `server/.env` and replace placeholder values. `MONGO_URI` (or `MONGODB_URI`) must contain your MongoDB connection string.
+2. Copy `client/.env.example` to `client/.env`.
+3. Install dependencies:
+   ```powershell
+   npm install --prefix client
+   npm install --prefix server
