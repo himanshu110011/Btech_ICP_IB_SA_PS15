@@ -1,0 +1,17 @@
+export const validProject = (overrides = {}) => ({
+  title: 'Test Project',
+  slug: 'test-project',
+  industry: 'CAFE',
+  summary: 'A short listing summary for tests.',
+  problem: 'Test problem statement.',
+  solution: 'Test solution description.',
+  result: 'Concept project — no outcome measured.',
+  coverImage: { url: 'https://placehold.co/1200x800/png', publicId: 'test/cover' },
+  gallery: [],
+  techStack: ['Next.js'],
+  year: '2025',
+  featured: false,
+  isPublished: false,
+  order: 1,
+  ...overrides,
+});
