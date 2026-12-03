@@ -1,99 +1,90 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp, Flame } from 'lucide-react';
-import Container from '../ui/Container';
-import { PUBLIC_NAV_LINKS } from './Navbar';
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import { FOOTER_NAV, SITE_META } from '@/lib/constants';
+import { Container } from '@/components/ui/Container';
+import { Badge } from '@/components/ui/Badge';
+import { BrandLogo } from './BrandLogo';
+
+function FooterColumn({ title, links }) {
+  return (
+    <div className="space-y-4">
+      <h2 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-stone-muted">
+        {title}
+      </h2>
+      <ul className="space-y-2.5">
+        {links.map((item) => (
+          <li key={`${title}-${item.label}`}>
+            <Link
+              to={item.to}
+              className="text-sm text-ash hover:text-flame transition-colors duration-fast inline-flex items-center gap-1 rounded-sm focus-visible:outline-none focus-visible:shadow-focus"
+            >
+              <span>{item.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /**
- * Reusable site footer with studio branding, public navigation,
- * verified-only contact placeholder notice, and back-to-top action.
+ * Global studio footer with structured navigation, availability status, and contact CTA.
  */
-export default function Footer() {
+export function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const handleBackToTop = () => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
-  };
-
   return (
-    <footer className="border-t border-border-subtle bg-surface-subtle">
-      <Container className="py-12 sm:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Studio Brand & Description */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            <Link
-              to="/"
-              className="inline-flex w-fit items-center gap-2.5 rounded-sm font-display text-lg font-bold tracking-tight text-smoke transition-colors duration-fast hover:text-flame"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-ember text-[var(--color-text-on-primary)] shadow-ember-sm">
-                <Flame className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span>
-                The Angaar <span className="text-ember">Labs</span>
-              </span>
-            </Link>
-            <p className="max-w-md text-sm leading-relaxed text-ash sm:text-base">
-              A digital product and web-development studio crafting bold, high-energy web
-              experiences, custom platforms, and scalable digital systems.
+    <footer className="relative border-t border-smoke/10 bg-surface-subtle">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ember/45 to-transparent"
+      />
+
+      <Container className="py-14 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5 space-y-5">
+            <BrandLogo showTagline />
+            <p className="max-w-sm text-sm sm:text-base text-ash leading-relaxed">
+              {SITE_META.tagline}
             </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge variant="ember" dot>
+                {SITE_META.availability}
+              </Badge>
+            </div>
+            <div className="flex flex-col gap-2 pt-1 text-sm text-stone-light">
+              <span className="inline-flex items-center gap-2 text-ash">
+                <MapPin className="h-4 w-4 text-ember" aria-hidden="true" />
+                <span>{SITE_META.location}</span>
+              </span>
+            </div>
           </div>
 
-          {/* Public Navigation Links */}
-          <div className="flex flex-col gap-3 lg:col-span-3">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-smoke">
-              Navigation
-            </h2>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-1">
-              {PUBLIC_NAV_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="inline-flex py-1 text-sm text-ash transition-colors duration-fast hover:text-ember"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Studio Contact / Socials (Verified Placeholder Notice) */}
-          <div className="flex flex-col gap-3 lg:col-span-4">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-smoke">
-              Connect
-            </h2>
-            <p className="text-sm leading-relaxed text-ash">
-              Have a project in mind? Reach out through our{' '}
-              <Link to="/contact" className="font-medium text-ember underline-offset-4 hover:underline">
-                contact page
-              </Link>
-              .
-            </p>
-            <p className="rounded-sm border border-border-subtle bg-surface px-3 py-2 text-xs text-ash">
-              Studio email, location, and official social links pending confirmation.
-            </p>
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <FooterColumn title="Studio" links={FOOTER_NAV.studio} />
+            <FooterColumn title="Capabilities" links={FOOTER_NAV.capabilities} />
+            <FooterColumn title="Industries" links={FOOTER_NAV.industries} />
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border-subtle pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs text-ash sm:text-sm">
-            &copy; {currentYear} The Angaar Labs. All rights reserved.
+        <div className="mt-12 pt-8 border-t border-smoke/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-stone-muted">
+          <p>
+            © {currentYear} {SITE_META.name}. Crafted with precision &amp; ember.
           </p>
 
-          <button
-            type="button"
-            onClick={handleBackToTop}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-border bg-surface px-3.5 py-2 text-xs font-medium text-smoke transition-colors duration-fast hover:border-border-accent hover:text-ember sm:text-sm"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-5">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-1 text-ash hover:text-flame transition-colors duration-fast rounded-sm focus-visible:outline-none focus-visible:shadow-focus"
+            >
+              <span>Let's build together</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </Container>
     </footer>
   );
 }
+
+export default Footer;

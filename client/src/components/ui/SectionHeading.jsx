@@ -1,36 +1,54 @@
-const ALIGN_CLASSES = {
-  left: 'text-left items-start',
-  center: 'text-center items-center mx-auto',
-  right: 'text-right items-end ml-auto',
-};
+import { cn } from '@/lib/cn';
+import { Badge } from './Badge';
 
 /**
- * Consistent section hierarchy with optional eyebrow, heading, and supporting description.
+ * Consistent editorial heading block for marketing and portfolio sections.
  */
-export default function SectionHeading({
+export function SectionHeading({
   eyebrow,
   title,
+  highlight,
   description,
   align = 'left',
-  as: HeadingTag = 'h2',
-  className = '',
+  titleAs: TitleTag = 'h2',
+  actions,
+  className,
 }) {
-  const alignClass = ALIGN_CLASSES[align] || ALIGN_CLASSES.left;
+  const isCentered = align === 'center';
 
   return (
-    <div className={`flex max-w-3xl flex-col gap-3 ${alignClass} ${className}`.trim()}>
-      {eyebrow && (
-        <span className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.16em] text-ember sm:text-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
-          {eyebrow}
-        </span>
+    <div
+      className={cn(
+        'flex flex-col gap-4',
+        isCentered ? 'items-center text-center mx-auto max-w-3xl' : 'md:flex-row md:items-end md:justify-between',
+        className
       )}
-      <HeadingTag className="font-display text-2xl font-bold leading-tight text-smoke sm:text-3xl">
-        {title}
-      </HeadingTag>
-      {description && (
-        <p className="text-base leading-relaxed text-ash sm:text-lg">{description}</p>
-      )}
+    >
+      <div className={cn('space-y-3', isCentered ? 'flex flex-col items-center' : 'max-w-2xl')}>
+        {eyebrow && (
+          <Badge variant="ember" dot className="uppercase tracking-widest text-[11px]">
+            {eyebrow}
+          </Badge>
+        )}
+
+        <TitleTag className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-smoke">
+          {title}
+          {highlight && (
+            <>
+              {' '}
+              <span className="text-gradient-ember">{highlight}</span>
+            </>
+          )}
+        </TitleTag>
+
+        {description && (
+          <p className="text-base sm:text-lg text-ash leading-relaxed max-w-2xl">{description}</p>
+        )}
+      </div>
+
+      {actions && !isCentered && <div className="shrink-0 pt-2 md:pt-0">{actions}</div>}
     </div>
   );
 }
+
+export default SectionHeading;

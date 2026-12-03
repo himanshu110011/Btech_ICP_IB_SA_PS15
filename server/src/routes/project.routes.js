@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import { getProjects, getProjectBySlug } from '../controllers/project.controller.js';
+import { getProjectBySlug, listProjects } from '../controllers/project.controller.js';
+import { asyncHandler } from '../middleware/async-handler.js';
 
 const router = Router();
 
-// Public portfolio routes — no auth required.
-router.get('/', getProjects);
-router.get('/:slug', getProjectBySlug);
+router.get('/projects', asyncHandler(listProjects));
+router.get('/projects/:slug', asyncHandler(getProjectBySlug));
 
 export default router;

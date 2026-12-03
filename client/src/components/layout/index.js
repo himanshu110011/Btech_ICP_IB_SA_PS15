@@ -1,4 +1,6 @@
-export { default as Navbar, PUBLIC_NAV_LINKS } from './Navbar';
-export { default as MobileMenu } from './MobileMenu';
-export { default as Footer } from './Footer';
-export { default as MainLayout } from './MainLayout';
+export { BrandLogo } from './BrandLogo';
+export { Navbar } from './Navbar';
+export { MobileMenu } from './MobileMenu';
+export { Footer } from './Footer';
+export { ScrollProgress } from './ScrollProgress';
+export { SiteLayout } from './SiteLayout';

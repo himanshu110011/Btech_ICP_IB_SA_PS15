@@ -1,28 +1,22 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
-import Button from '../ui/Button';
-import { EMBER_EASE } from '../motion/motionVariants';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Flame } from 'lucide-react';
+import { NAV_LINKS, SITE_META } from '@/lib/constants';
+import { cn } from '@/lib/cn';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { ANGAAR_EASE } from '@/components/motion/presets';
+import { Button } from '@/components/ui/Button';
+import { Badge } from '@/components/ui/Badge';
 
 /**
- * Accessible full-screen mobile navigation overlay.
- * Handles Escape key, body-scroll lock, focus management, and close-on-navigation.
+ * Responsive mobile navigation drawer with keyboard Escape close and scroll locking.
  */
-export default function MobileMenu({ isOpen, onClose, links, triggerRef }) {
-  const closeButtonRef = useRef(null);
+export function MobileMenu({ isOpen, onClose }) {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isOpen) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    // Move focus into the dialog when opened
-    const focusTimer = window.setTimeout(() => {
-      closeButtonRef.current?.focus();
-    }, 10);
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -30,91 +24,85 @@ export default function MobileMenu({ isOpen, onClose, links, triggerRef }) {
       }
     };
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.clearTimeout(focusTimer);
-      window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
-      triggerRef?.current?.focus();
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose, triggerRef]);
+  }, [isOpen, onClose]);
+
+  const panelContent = (
+    <div
+      id="mobile-navigation"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile Navigation"
+      className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between overflow-y-auto border-t border-smoke/10 bg-charcoal/95 backdrop-blur-xl px-5 py-8 md:hidden"
+    >
+      <nav aria-label="Primary Mobile" className="flex flex-col gap-2">
+        {NAV_LINKS.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.to === '/'}
+            onClick={onClose}
+            className={({ isActive }) =>
+              cn(
+                'flex items-center justify-between rounded-md px-4 py-3.5 font-display text-xl font-semibold transition-colors duration-fast',
+                isActive
+                  ? 'bg-ember/15 text-flame border border-ember/35'
+                  : 'text-stone-light hover:bg-surface hover:text-smoke border border-transparent'
+              )
+            }
+          >
+            <span>{link.label}</span>
+            <ArrowUpRight className="h-4 w-4 opacity-70" aria-hidden="true" />
+          </NavLink>
+        ))}
+      </nav>
+
+      <div className="mt-8 space-y-5 border-t border-smoke/10 pt-6">
+        <Badge variant="ember" dot>
+          {SITE_META.availability}
+        </Badge>
+
+        <Button
+          to="/contact"
+          size="lg"
+          onClick={onClose}
+          rightIcon={<Flame className="h-4 w-4" aria-hidden="true" />}
+          className="w-full"
+        >
+          Start a Project
+        </Button>
+
+        <p className="text-xs text-ash text-center">{SITE_META.location}</p>
+      </div>
+    </div>
+  );
+
+  if (prefersReducedMotion) {
+    return isOpen ? panelContent : null;
+  }
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          id="mobile-navigation"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: EMBER_EASE }}
-          className="fixed inset-0 z-50 flex flex-col bg-charcoal/95 backdrop-blur-md lg:hidden"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.25, ease: ANGAAR_EASE }}
+          className="md:hidden"
         >
-          <div className="flex items-center justify-between border-b border-border-subtle px-4 py-4 sm:px-6">
-            <span className="font-display text-lg font-bold tracking-tight text-smoke">
-              The Angaar <span className="text-ember">Labs</span>
-            </span>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border bg-surface text-smoke transition-colors duration-fast hover:border-border-accent hover:text-ember"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <nav aria-label="Mobile primary" className="flex flex-1 flex-col justify-between overflow-y-auto px-4 py-8 sm:px-6">
-            <ul className="flex flex-col gap-2">
-              {links.map((link) => (
-                <li key={link.to}>
-                  <NavLink
-                    to={link.to}
-                    end={link.to === '/'}
-                    onClick={onClose}
-                    className={({ isActive }) =>
-                      [
-                        'flex min-h-[48px] items-center justify-between rounded-sm px-4 py-3 font-display text-xl font-semibold transition-colors duration-fast',
-                        isActive
-                          ? 'bg-ember/15 text-ember border border-border-accent'
-                          : 'text-smoke hover:bg-surface hover:text-flame',
-                      ].join(' ')
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <span>{link.label}</span>
-                        {isActive && (
-                          <span className="h-2 w-2 rounded-full bg-ember" aria-hidden="true" />
-                        )}
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 border-t border-border-subtle pt-6">
-              <Button
-                to="/contact"
-                variant="primary"
-                size="lg"
-                fullWidth
-                icon={ArrowUpRight}
-                iconPosition="right"
-                onClick={onClose}
-              >
-                Start a Project
-              </Button>
-            </div>
-          </nav>
+          {panelContent}
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
+
+export default MobileMenu;

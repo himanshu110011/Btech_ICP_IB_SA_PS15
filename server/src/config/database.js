@@ -2,6 +2,10 @@ import mongoose from 'mongoose';
 import { env } from './env.js';
 
 export async function connectDatabase() {
-  mongoose.set('strictQuery', true);
-  await mongoose.connect(env.MONGODB_URI);
+  if (!env.mongoUri) {
+    throw new Error('MONGODB_URI is required before starting the API server.');
+  }
+
+  await mongoose.connect(env.mongoUri);
+  console.log('MongoDB connected.');
 }

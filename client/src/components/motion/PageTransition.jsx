@@ -1,11 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { pageTransitionVariants } from './motionVariants';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { pageTransitionVariants } from './presets';
 
 /**
- * Lightweight route transition wrapper.
- * Renders immediately without motion when prefers-reduced-motion is enabled.
+ * Route-level transition wrapper keeping opacity/translate subtle and accessible.
  */
-export default function PageTransition({ children, className = '' }) {
+export function PageTransition({ children, className }) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
@@ -14,13 +14,15 @@ export default function PageTransition({ children, className = '' }) {
 
   return (
     <motion.div
-      variants={pageTransitionVariants}
       initial="initial"
       animate="animate"
       exit="exit"
+      variants={pageTransitionVariants}
       className={className}
     >
       {children}
     </motion.div>
   );
 }
+
+export default PageTransition;
