@@ -1,10 +1,10 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Layers3, PenTool, Terminal } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Button, Card, Container, SectionHeading, SkeletonCard } from '@/components/ui';
+import { ProjectCard } from '@/components/projects/ProjectCard';
 import { CTASection } from '@/components/ui/CTASection';
 import { PageTransition, Reveal, StaggerGroup, StaggerItem } from '@/components/motion';
 import { INDUSTRIES } from '@/lib/constants';
-import { projectPath } from '@/lib/routes';
 import { useApiResource } from '@/hooks/useApiResource';
 
 const SERVICES = [
@@ -69,27 +69,7 @@ function FeaturedProjects() {
           <StaggerGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <StaggerItem key={project._id || project.slug}>
-                <Link
-                  to={projectPath(project.slug)}
-                  className="group block h-full overflow-hidden rounded-md border border-smoke/10 bg-surface transition-all duration-base hover:-translate-y-1 hover:border-ember/40 hover:shadow-elevated focus-visible:outline-none focus-visible:shadow-focus"
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-surface-elevated">
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-slow group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="space-y-3 p-5">
-                    <Badge variant="outline">{INDUSTRIES.find((item) => item.value === project.industry)?.label || project.industry}</Badge>
-                    <h3 className="font-display text-xl font-semibold text-smoke">{project.title}</h3>
-                    <p className="line-clamp-2 text-sm leading-relaxed text-ash">{project.summary}</p>
-                    <span className="inline-flex items-center gap-1 text-sm font-medium text-flame">
-                      View case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
+                <ProjectCard project={project} />
               </StaggerItem>
             ))}
           </StaggerGroup>

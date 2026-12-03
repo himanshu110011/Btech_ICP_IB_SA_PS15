@@ -5,6 +5,7 @@ import { HomePage } from '@/pages/HomePage';
 import { AboutPage } from '@/pages/AboutPage';
 import { StoryPage } from '@/pages/StoryPage';
 import { ServicesPage } from '@/pages/ServicesPage';
+import { WorkPage } from '@/pages/WorkPage';
 import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
 import { NotFound } from '@/pages/NotFound';
 import { ROUTES } from '@/lib/routes';
@@ -23,18 +24,7 @@ export function AppRouter() {
           <Route path={ROUTES.ABOUT} element={<AboutPage />} />
           <Route path={ROUTES.STORY} element={<StoryPage />} />
           <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
-          <Route
-            path={ROUTES.WORK}
-            element={
-              <RoutePlaceholder
-                eyebrow="Portfolio"
-                title="Selected"
-                highlight="Work"
-                description="Industry-filtered published portfolio grid route shell."
-                issueLabel="Ready for Issue #5"
-              />
-            }
-          />
+          <Route path={ROUTES.WORK} element={<WorkPage />} />
           <Route
             path={ROUTES.PROJECT}
             element={
