@@ -1,27 +1,26 @@
-const MAX_WIDTH_CLASSES = {
-  narrow: 'max-w-container-narrow',
-  default: 'max-w-container',
-  wide: 'max-w-container-wide',
+import { cn } from '@/lib/cn';
+
+const SIZE_CLASSES = {
+  sm: 'max-w-container-sm',
+  md: 'max-w-container-md',
+  lg: 'max-w-container-lg',
+  xl: 'max-w-container-xl',
+  '2xl': 'max-w-container-2xl',
+  full: 'max-w-none',
 };
 
 /**
- * Consistent page width and responsive horizontal padding wrapper.
+ * Responsive page width container following the Angaar Labs grid system.
  */
-export default function Container({
-  as: Component = 'div',
-  size = 'default',
-  className = '',
-  children,
-  ...rest
-}) {
-  const widthClass = MAX_WIDTH_CLASSES[size] || MAX_WIDTH_CLASSES.default;
-
+export function Container({ as: Component = 'div', size = 'xl', className, children, ...props }) {
   return (
     <Component
-      className={`mx-auto w-full ${widthClass} px-4 sm:px-6 lg:px-8 ${className}`.trim()}
-      {...rest}
+      className={cn('mx-auto w-full px-4 sm:px-6 lg:px-8', SIZE_CLASSES[size] || SIZE_CLASSES.xl, className)}
+      {...props}
     >
       {children}
     </Component>
   );
 }
+
+export default Container;

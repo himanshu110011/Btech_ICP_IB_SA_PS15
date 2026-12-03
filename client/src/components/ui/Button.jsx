@@ -1,76 +1,75 @@
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
-import Loader from './Loader';
+import { Loader2 } from 'lucide-react';
+import { cn } from '@/lib/cn';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-ember text-[var(--color-text-on-primary)] font-semibold shadow-ember-sm hover:bg-flame hover:shadow-ember-md active:bg-[var(--color-primary-active)]',
+    'bg-ember-gradient text-smoke shadow-ember-sm hover:brightness-110 hover:shadow-ember-md active:brightness-95 border border-flame/30',
   secondary:
-    'bg-surface-elevated text-smoke border border-border hover:border-border-accent hover:bg-surface active:bg-charcoal',
+    'bg-surface text-smoke border border-smoke/15 hover:bg-surface-elevated hover:border-ember/45 active:bg-surface-subtle',
   outline:
-    'bg-transparent text-smoke border border-border-accent hover:bg-ember/10 hover:border-flame active:bg-ember/20',
-  link:
-    'bg-transparent text-ember hover:text-flame underline-offset-4 hover:underline px-1 py-1 min-h-0',
+    'bg-transparent text-smoke border border-ember/50 hover:bg-ember/15 hover:border-flame active:bg-ember/25',
+  ghost:
+    'bg-transparent text-ash border border-transparent hover:text-smoke hover:bg-smoke/5 active:bg-smoke/10',
+  danger:
+    'bg-status-danger/15 text-status-danger border border-status-danger/35 hover:bg-status-danger/25 active:bg-status-danger/30',
 };
 
 const SIZE_CLASSES = {
-  sm: 'min-h-[38px] px-4 py-2 text-sm rounded-sm gap-1.5',
-  md: 'min-h-[44px] px-6 py-2.5 text-base rounded-sm gap-2',
-  lg: 'min-h-[52px] px-8 py-3.5 text-lg rounded-md gap-2.5',
+  sm: 'h-9 px-3.5 text-sm gap-1.5 rounded-sm',
+  md: 'h-11 px-5 text-sm sm:text-base gap-2 rounded-sm',
+  lg: 'h-13 py-3.5 px-7 text-base gap-2.5 rounded-md',
 };
 
 /**
- * Shared Button primitive supporting primary, secondary, outline, and link variants.
- * Renders as a React Router <Link> when `to` is provided, <a> when `href` is provided,
- * or <button> otherwise.
+ * Shared brand button supporting native buttons, external links, and React Router navigation.
  */
-const Button = forwardRef(function Button(
+export const Button = forwardRef(function Button(
   {
-    children,
     variant = 'primary',
     size = 'md',
-    type = 'button',
     to,
     href,
+    leftIcon,
+    rightIcon,
+    isLoading = false,
     disabled = false,
-    loading = false,
-    icon: Icon,
-    iconPosition = 'left',
-    fullWidth = false,
-    className = '',
-    onClick,
-    ...rest
+    className,
+    children,
+    type = 'button',
+    ...props
   },
   ref
 ) {
-  const isDisabled = disabled || loading;
-  const variantStyle = VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary;
-  const sizeStyle = variant === 'link' ? 'text-sm sm:text-base rounded-sm gap-1.5' : SIZE_CLASSES[size] || SIZE_CLASSES.md;
+  const isDisabled = disabled || isLoading;
 
-  const baseClasses = [
-    'inline-flex items-center justify-center font-display tracking-tight transition-all duration-base ease-ember select-none',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal',
-    variantStyle,
-    sizeStyle,
-    fullWidth ? 'w-full' : '',
-    isDisabled ? 'opacity-50 cursor-not-allowed pointer-events-none shadow-none' : 'cursor-pointer',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const classes = cn(
+    'inline-flex items-center justify-center font-display font-semibold tracking-tight',
+    'transition-all duration-base ease-angaar select-none whitespace-nowrap',
+    'focus-visible:outline-none focus-visible:shadow-focus',
+    'active:scale-[0.98]',
+    VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
+    SIZE_CLASSES[size] || SIZE_CLASSES.md,
+    isDisabled && 'opacity-50 pointer-events-none cursor-not-allowed',
+    className
+  );
 
   const content = (
     <>
-      {loading && <Loader size="sm" label="Loading" className="text-current" />}
-      {!loading && Icon && iconPosition === 'left' && <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
+      {isLoading ? (
+        <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+      ) : (
+        leftIcon && <span className="inline-flex shrink-0">{leftIcon}</span>
+      )}
       <span>{children}</span>
-      {!loading && Icon && iconPosition === 'right' && <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
+      {!isLoading && rightIcon && <span className="inline-flex shrink-0">{rightIcon}</span>}
     </>
   );
 
   if (to && !isDisabled) {
     return (
-      <Link ref={ref} to={to} className={baseClasses} {...rest}>
+      <Link ref={ref} to={to} className={classes} {...props}>
         {content}
       </Link>
     );
@@ -78,23 +77,14 @@ const Button = forwardRef(function Button(
 
   if (href && !isDisabled) {
     return (
-      <a ref={ref} href={href} className={baseClasses} {...rest}>
+      <a ref={ref} href={href} className={classes} {...props}>
         {content}
       </a>
     );
   }
 
   return (
-    <button
-      ref={ref}
-      type={type}
-      disabled={isDisabled}
-      aria-busy={loading || undefined}
-      aria-disabled={isDisabled || undefined}
-      onClick={onClick}
-      className={baseClasses}
-      {...rest}
-    >
+    <button ref={ref} type={type} disabled={isDisabled} aria-busy={isLoading || undefined} className={classes} {...props}>
       {content}
     </button>
   );
