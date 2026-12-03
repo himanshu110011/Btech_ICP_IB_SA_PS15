@@ -11,6 +11,7 @@ import { EMBER_EASE } from '../motion/motionVariants';
  */
 export default function MobileMenu({ isOpen, onClose, links, triggerRef }) {
   const closeButtonRef = useRef(null);
+  const menuRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -27,6 +28,34 @@ export default function MobileMenu({ isOpen, onClose, links, triggerRef }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const menu = menuRef.current;
+      if (!menu) return;
+
+      const focusableElements = menu.querySelectorAll(
+        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+      );
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (!firstElement) {
+        event.preventDefault();
+        return;
+      }
+
+      if (!menu.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? lastElement : firstElement).focus();
+      } else if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
       }
     };
 
@@ -44,6 +73,7 @@ export default function MobileMenu({ isOpen, onClose, links, triggerRef }) {
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          ref={menuRef}
           id="mobile-navigation"
           role="dialog"
           aria-modal="true"
