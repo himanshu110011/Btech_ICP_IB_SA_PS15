@@ -8,7 +8,6 @@ import { ServicesPage } from '@/pages/ServicesPage';
 import { WorkPage } from '@/pages/WorkPage';
 import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
 import { ContactPage } from '@/pages/ContactPage';
-import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
 import { NotFound } from '@/pages/NotFound';
 import { ROUTES } from '@/lib/routes';
 
@@ -29,18 +28,6 @@ export function AppRouter() {
           <Route path={ROUTES.WORK} element={<WorkPage />} />
           <Route path={ROUTES.PROJECT} element={<ProjectDetailPage />} />
           <Route path={ROUTES.CONTACT} element={<ContactPage />} />
-          <Route
-            path={ROUTES.ADMIN_LOGIN}
-            element={
-              <RoutePlaceholder
-                eyebrow="Studio Access"
-                title="Admin"
-                highlight="Sign In"
-                description="Protected studio CMS login entry route shell."
-                issueLabel="P1 Admin"
-              />
-            }
-          />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

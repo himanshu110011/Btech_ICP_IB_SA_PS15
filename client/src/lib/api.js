@@ -8,7 +8,15 @@ export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
     signal,
   });
 
-  const payload = await response.json();
+  let payload;
+  try {
+    payload = await response.json();
+  } catch (error) {
+    if (error.name === 'AbortError') throw error;
+    const invalidResponse = new Error(`The API returned an invalid response (${response.status}).`);
+    invalidResponse.status = response.status;
+    throw invalidResponse;
+  }
 
   if (!response.ok || payload.success === false) {
     const error = new Error(payload.error?.message || `Request failed with status ${response.status}.`);

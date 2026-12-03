@@ -4,9 +4,8 @@ export const SITE_META = {
   name: 'The Angaar Labs',
   shortName: 'Angaar Labs',
   tagline: 'Igniting high-craft digital products, web platforms, and brand systems.',
-  email: 'hello@angaarlabs.example',
   location: 'India • Working Globally',
-  availability: 'Booking Q1 / Q2 Studio Sprints',
+  availability: 'Open to project conversations',
 };
 
 export const NAV_LINKS = [

@@ -30,3 +30,17 @@ test('contact endpoint rejects invalid enquiries before database persistence', a
     error: { message: 'email must be a valid email address.' },
   });
 });
+
+test('contact endpoint rejects malformed JSON with the shared API error format', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/enquiries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{',
+  });
+
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), {
+    success: false,
+    error: { message: 'Invalid JSON request body.' },
+  });
+});
