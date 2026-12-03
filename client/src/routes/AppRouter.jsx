@@ -2,6 +2,9 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { SiteLayout } from '@/components/layout';
 import { HomePage } from '@/pages/HomePage';
+import { AboutPage } from '@/pages/AboutPage';
+import { StoryPage } from '@/pages/StoryPage';
+import { ServicesPage } from '@/pages/ServicesPage';
 import { RoutePlaceholder } from '@/pages/RoutePlaceholder';
 import { NotFound } from '@/pages/NotFound';
 import { ROUTES } from '@/lib/routes';
@@ -17,42 +20,9 @@ export function AppRouter() {
       <Routes location={location} key={location.pathname}>
         <Route element={<SiteLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
-          <Route
-            path={ROUTES.ABOUT}
-            element={
-              <RoutePlaceholder
-                eyebrow="Studio Identity"
-                title="About"
-                highlight="The Angaar Labs"
-                description="Studio identity, mission, values, capabilities, and culture route shell."
-                issueLabel="Ready for Issue #3"
-              />
-            }
-          />
-          <Route
-            path={ROUTES.STORY}
-            element={
-              <RoutePlaceholder
-                eyebrow="Milestones"
-                title="Our"
-                highlight="Story"
-                description="Timeline, studio evolution, and engineering philosophy route shell."
-                issueLabel="Ready for Issue #3"
-              />
-            }
-          />
-          <Route
-            path={ROUTES.SERVICES}
-            element={
-              <RoutePlaceholder
-                eyebrow="Capabilities"
-                title="Services &"
-                highlight="Craft"
-                description="Web design, e-commerce, CRM portals, branding, and maintenance route shell."
-                issueLabel="Ready for Issue #3"
-              />
-            }
-          />
+          <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+          <Route path={ROUTES.STORY} element={<StoryPage />} />
+          <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
           <Route
             path={ROUTES.WORK}
             element={
