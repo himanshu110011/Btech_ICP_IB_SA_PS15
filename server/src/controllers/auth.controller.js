@@ -1,32 +1,43 @@
+import bcrypt from 'bcryptjs';
 import { env } from '../config/env.js';
-import { authenticate, createToken, safeUser } from '../services/auth.service.js';
+import { HttpError } from '../lib/http-error.js';
+import { User } from '../models/user.model.js';
+import { getAuthCookieOptions, getClearAuthCookieOptions } from '../utils/auth-cookie.js';
+import { signAccessToken, toPublicUser } from '../utils/auth-token.js';
 
-export function cookieOptions() {
-  return {
-    httpOnly: true,
-    secure: env.NODE_ENV === 'production',
-    sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
-    maxAge: 24 * 60 * 60 * 1000,
-    path: '/',
-  };
-}
+const DUMMY_PASSWORD_HASH = '$2b$12$ARG7PvYcQYPlQ1LrTeJId.qlG7wX1DtVgVkxVlLeaoO917OCjYaA6';
 
-export async function login(req, res) {
-  const user = await authenticate(req.body.email, req.body.password);
-  if (!user) {
-    return res.status(401).json({ success: false, message: 'Invalid email or password' });
+export async function login(request, response) {
+  const user = await User.findOne({ email: request.body.email }).select('+passwordHash');
+  const passwordMatches = await bcrypt.compare(
+    request.body.password,
+    user?.passwordHash || DUMMY_PASSWORD_HASH
+  );
+
+  if (!user || user.role !== 'ADMIN' || !passwordMatches) {
+    throw new HttpError(401, 'Invalid email or password', { code: 'INVALID_CREDENTIALS' });
   }
-  res.cookie('angaar_token', createToken(user), cookieOptions());
-  return res.json({ success: true, message: 'Login successful', user: safeUser(user) });
+
+  const accessToken = signAccessToken(user);
+  response.cookie(env.authCookieName, accessToken, getAuthCookieOptions());
+  response.json({
+    success: true,
+    data: { user: toPublicUser(user) },
+  });
 }
 
-export function me(req, res) {
-  res.json({ success: true, user: req.user });
+export function logout(_request, response) {
+  response.clearCookie(env.authCookieName, getClearAuthCookieOptions());
+  response.json({
+    success: true,
+    data: {},
+    message: 'Logged out successfully.',
+  });
 }
 
-export function logout(req, res) {
-  const options = cookieOptions();
-  delete options.maxAge;
-  res.clearCookie('angaar_token', options);
-  res.json({ success: true, message: 'Logout successful' });
+export function getCurrentUser(request, response) {
+  response.json({
+    success: true,
+    data: { user: toPublicUser(request.user) },
+  });
 }

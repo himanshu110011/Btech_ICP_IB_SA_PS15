@@ -1,43 +1,57 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { api } from '../services/api'
-
-const AuthContext = createContext(null)
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AuthContext } from './auth-context';
+import { apiRequest } from '@/lib/api';
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [authError, setAuthError] = useState(null);
 
-  const refreshSession = useCallback(async () => {
-    setLoading(true)
+  const refreshUser = useCallback(async () => {
+    setLoading(true);
     try {
-      const { data } = await api.get('/auth/me')
-      setUser(data.user)
-    } catch {
-      setUser(null)
+      const data = await apiRequest('/auth/me');
+      setUser(data.user);
+      setAuthError(null);
+      return data.user;
+    } catch (error) {
+      if (error.status === 401) {
+        setUser(null);
+        setAuthError(null);
+        return null;
+      }
+      setUser(null);
+      setAuthError(error);
+      throw error;
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [])
+  }, []);
 
-  useEffect(() => { refreshSession() }, [refreshSession])
+  useEffect(() => {
+    refreshUser().catch((error) => setAuthError(error));
+  }, [refreshUser]);
 
-  const login = async (email, password) => {
-    await api.post('/auth/login', { email, password })
-    await refreshSession()
-  }
+  const login = useCallback(async (credentials) => {
+    const data = await apiRequest('/auth/login', { method: 'POST', body: credentials });
+    setUser(data.user);
+    setAuthError(null);
+    return data.user;
+  }, []);
 
-  const logout = async () => {
-    await api.post('/auth/logout')
-    setUser(null)
-  }
+  const logout = useCallback(async () => {
+    await apiRequest('/auth/logout', { method: 'POST' });
+    setUser(null);
+  }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshSession }}>
-      {children}
-    </AuthContext.Provider>
-  )
-}
+  const value = useMemo(() => ({ user, loading, authError, login, logout, refreshUser }), [
+    user,
+    loading,
+    authError,
+    login,
+    logout,
+    refreshUser,
+  ]);
 
-export function useAuth() {
-  return useContext(AuthContext)
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

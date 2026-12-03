@@ -1,47 +1,110 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { EMBER_EASE, MOTION_DURATION } from './motionVariants';
-
-const DIRECTION_OFFSET = {
-  up: { x: 0, y: 20 },
-  down: { x: 0, y: -20 },
-  left: { x: 24, y: 0 },
-  right: { x: -24, y: 0 },
-  none: { x: 0, y: 0 },
-};
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { cn } from '@/lib/cn';
+import {
+  ANGAAR_EASE,
+  VIEWPORT_CONFIG,
+  createRevealVariants,
+  staggerContainerVariants,
+  staggerItemVariants,
+} from './presets';
 
 /**
- * Scroll-triggered entrance wrapper using opacity + transform.
- * Automatically falls back to static rendering when prefers-reduced-motion is enabled.
+ * Scroll-triggered reveal wrapper with automatic reduced-motion fallback.
  */
-export default function Reveal({
+export function Reveal({
   children,
   direction = 'up',
+  distance = 24,
+  duration = 0.55,
   delay = 0,
-  duration = MOTION_DURATION.base,
-  once = true,
-  amount = 0.15,
-  className = '',
+  className,
   as = 'div',
+  viewport = VIEWPORT_CONFIG,
+  ...props
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const MotionComponent = motion[as] || motion.div;
+
+  if (prefersReducedMotion) {
+    const StaticTag = as;
+    return (
+      <StaticTag className={className} {...props}>
+        {children}
+      </StaticTag>
+    );
+  }
+
+  return (
+    <MotionComponent
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewport}
+      variants={createRevealVariants({ direction, distance, duration, delay })}
+      className={cn(className)}
+      {...props}
+    >
+      {children}
+    </MotionComponent>
+  );
+}
+
+/**
+ * Staggered grid or list container coordinating child StaggerItem reveals.
+ */
+export function StaggerGroup({
+  children,
+  staggerDelay = 0.08,
+  className,
+  viewport = VIEWPORT_CONFIG,
+  ...props
 }) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
-    const StaticTag = as;
-    return <StaticTag className={className}>{children}</StaticTag>;
+    return (
+      <div className={className} {...props}>
+        {children}
+      </div>
+    );
   }
 
-  const offset = DIRECTION_OFFSET[direction] || DIRECTION_OFFSET.up;
-  const MotionTag = motion[as] || motion.div;
-
   return (
-    <MotionTag
-      initial={{ opacity: 0, x: offset.x, y: offset.y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once, amount }}
-      transition={{ duration, delay, ease: EMBER_EASE }}
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewport}
+      custom={staggerDelay}
+      variants={staggerContainerVariants}
       className={className}
+      {...props}
     >
       {children}
-    </MotionTag>
+    </motion.div>
   );
 }
+
+export function StaggerItem({ children, className, ...props }) {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return (
+      <div className={className} {...props}>
+        {children}
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      variants={staggerItemVariants}
+      transition={{ ease: ANGAAR_EASE }}
+      className={className}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export default Reveal;

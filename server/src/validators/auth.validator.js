@@ -1,15 +1,6 @@
-export function validateLogin(req, res, next) {
-  const { email, password } = req.body ?? {};
-  const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail);
+import { z } from 'zod';
 
-  if (!validEmail || typeof password !== 'string' || password.length === 0) {
-    return res.status(400).json({
-      success: false,
-      message: 'Email and password are required',
-    });
-  }
-
-  req.body = { email: normalizedEmail, password };
-  next();
-}
+export const loginSchema = z.object({
+  email: z.string().trim().email('Enter a valid email address.').max(254).transform((value) => value.toLowerCase()),
+  password: z.string().min(1, 'Password is required.').max(128, 'Password must be 128 characters or fewer.'),
+}).strict();
