@@ -33,7 +33,7 @@ test('unknown API routes return a consistent not-found response', async () => {
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), {
     success: false,
-    error: { message: 'Route not found.' },
+    error: { code: 'NOT_FOUND', message: 'Route not found.' },
   });
 });
 
@@ -43,6 +43,9 @@ test('project list rejects unsupported industries without querying MongoDB', asy
   assert.equal(response.status, 400);
   assert.deepEqual(await response.json(), {
     success: false,
-    error: { message: 'industry must be one of the supported industry values.' },
+    error: {
+      code: 'VALIDATION_ERROR',
+      message: 'industry must be one of the supported industry values.',
+    },
   });
 });
