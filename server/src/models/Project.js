@@ -130,7 +130,8 @@ projectSchema.index({ isPublished: 1, featured: 1, order: 1, createdAt: -1 });
 projectSchema.index({ isPublished: 1, industry: 1, order: 1, createdAt: -1 });
 
 /* ---------- hooks ---------- */
-projectSchema.pre('validate', function autoSlugAndPublishRules(next) {
+projectSchema.pre('validate', function autoSlugAndPublishRules() {
+  // Mongoose 9 async hooks: no 'next()' needed
   if (!this.slug && this.title) {
     this.slug = slugify(this.title);
   }
@@ -143,7 +144,6 @@ projectSchema.pre('validate', function autoSlugAndPublishRules(next) {
       );
     }
   }
-  next();
 });
 
 /** Map Mongo duplicate-key error to a clean 409 error. */
