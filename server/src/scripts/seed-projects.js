@@ -60,6 +60,82 @@ const concepts = [
     featured: true,
     isPublished: true,
   },
+  {
+    title: 'Concept: Careline Clinic',
+    slug: 'concept-careline-clinic',
+    industry: 'HEALTHCARE',
+    summary: 'A concept patient portal centered on clear appointment booking and clinic discovery.',
+    problem: 'Concept brief: help patients find specialists, timings, and book visits without phone wait times.',
+    solution: 'A calm, accessible appointment flow with doctor profiles, slot selection, and clear clinic guidance.',
+    result: 'Demonstration concept only. No real client engagement or business results are claimed.',
+    coverImage:
+      'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1666886573419-aaaca27447de?auto=format&fit=crop&w=1400&q=85',
+    ],
+    techStack: ['React', 'Express', 'MongoDB'],
+    clientName: 'Angaar Labs concept',
+    year: 2026,
+    featured: false,
+    isPublished: true,
+  },
+  {
+    title: 'Concept: Forge CRM',
+    slug: 'concept-forge-crm',
+    industry: 'CRM',
+    summary: 'A concept sales pipeline and client workspace designed for growing service teams.',
+    problem: 'Concept brief: replace scattered spreadsheets with one clear view of leads, tasks, and follow-ups.',
+    solution: 'A focused CRM dashboard concept featuring stage pipelines, enquiry timelines, and quick status updates.',
+    result: 'Demonstration concept only. No real client engagement or business results are claimed.',
+    coverImage:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',
+    ],
+    techStack: ['React', 'Node.js', 'MongoDB'],
+    clientName: 'Angaar Labs concept',
+    year: 2026,
+    featured: false,
+    isPublished: true,
+  },
+  {
+    title: 'Concept: Bazaar Commerce',
+    slug: 'concept-bazaar-commerce',
+    industry: 'ECOMMERCE',
+    summary: 'A concept digital storefront built for fast product discovery and straightforward checkout.',
+    problem: 'Concept brief: simplify catalog browsing, filtering, and cart review across mobile devices.',
+    solution: 'A responsive e-commerce concept with category filtering, variant selectors, and a streamlined checkout.',
+    result: 'Demonstration concept only. No real client engagement or business results are claimed.',
+    coverImage:
+      'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85',
+    ],
+    techStack: ['React', 'Tailwind CSS', 'Node.js'],
+    clientName: 'Angaar Labs concept',
+    year: 2026,
+    featured: false,
+    isPublished: true,
+  },
+  {
+    title: 'Concept: Northstar Journal',
+    slug: 'concept-northstar-journal',
+    industry: 'OTHER',
+    summary: 'A concept editorial publishing platform for independent design essays and research notes.',
+    problem: 'Concept brief: give long-form writing and visual essays a focused, distraction-free reading layout.',
+    solution: 'A typography-first web concept with curated reading lists, issue archives, and responsive layouts.',
+    result: 'Demonstration concept only. No real client engagement or business results are claimed.',
+    coverImage:
+      'https://images.unsplash.com/photo-1481349518771-20055b2a7b24?auto=format&fit=crop&w=1400&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1534375971785-5c1826f739d8?auto=format&fit=crop&w=1400&q=85',
+    ],
+    techStack: ['React', 'Figma', 'Tailwind CSS'],
+    clientName: 'Angaar Labs concept',
+    year: 2026,
+    featured: false,
+    isPublished: true,
+  },
 ];
 
 async function seedProjects() {

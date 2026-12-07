@@ -1,19 +1,6 @@
 import { HttpError } from '../lib/http-error.js';
 import { PROJECT_INDUSTRIES, Project } from '../models/project.model.js';
-
-function parsePositiveInteger(value, name, defaultValue, maximum = Number.MAX_SAFE_INTEGER) {
-  if (value === undefined) return defaultValue;
-  if (!/^[1-9]\d*$/.test(value)) {
-    throw new HttpError(400, `${name} must be a positive integer.`);
-  }
-
-  const parsed = Number(value);
-  if (!Number.isSafeInteger(parsed) || parsed > maximum) {
-    throw new HttpError(400, `${name} must be no greater than ${maximum}.`);
-  }
-
-  return parsed;
-}
+import { parsePositiveInteger } from '../utils/pagination.js';
 
 export function parseProjectListQuery(query) {
   const page = parsePositiveInteger(query.page, 'page', 1);

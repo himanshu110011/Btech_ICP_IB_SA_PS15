@@ -44,3 +44,23 @@ test('contact endpoint rejects malformed JSON with the shared API error format',
     error: { code: 'VALIDATION_ERROR', message: 'Invalid JSON request body.' },
   });
 });
+
+test('admin enquiry list and status endpoints require authentication', async () => {
+  const listResponse = await fetch(`${baseUrl}/api/v1/enquiries`);
+  assert.equal(listResponse.status, 401);
+  assert.deepEqual(await listResponse.json(), {
+    success: false,
+    error: { code: 'UNAUTHENTICATED', message: 'Authentication required.' },
+  });
+
+  const patchResponse = await fetch(`${baseUrl}/api/v1/enquiries/507f1f77bcf86cd799439011/status`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status: 'READ' }),
+  });
+  assert.equal(patchResponse.status, 401);
+  assert.deepEqual(await patchResponse.json(), {
+    success: false,
+    error: { code: 'UNAUTHENTICATED', message: 'Authentication required.' },
+  });
+});

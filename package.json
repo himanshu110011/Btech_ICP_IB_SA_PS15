@@ -4,8 +4,9 @@
   "type": "module",
   "workspaces": ["server", "client"],
   "scripts": {
-    "dev": "npm run dev --prefix server & npm run dev --prefix client",
+    "dev": "node scripts/dev.mjs",
     "build": "npm run build --prefix client",
+    "seed": "npm run seed --workspace=server",
     "seed:projects": "npm run seed:projects --workspace=server",
     "test": "npm run test --workspace=server"
   }

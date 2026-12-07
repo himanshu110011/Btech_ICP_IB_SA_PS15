@@ -10,4 +10,4 @@ export {
 } from './presets';
 export { Reveal, StaggerGroup, StaggerItem } from './Reveal';
 export { PageTransition } from './PageTransition';
-export { StatCounter } from './StatCounter';
+export { AnimatedCounter, StatCounter } from './AnimatedCounter';

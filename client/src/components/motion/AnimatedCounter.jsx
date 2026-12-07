@@ -5,7 +5,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 /**
  * Animated numeric metric counter for studio stats & proof sections.
  */
-export function StatCounter({ value, prefix = '', suffix = '', duration = 1.2, className }) {
+export function AnimatedCounter({ value, prefix = '', suffix = '', duration = 1.2, className }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
   const prefersReducedMotion = useReducedMotion();
@@ -41,4 +41,6 @@ export function StatCounter({ value, prefix = '', suffix = '', duration = 1.2, c
   );
 }
 
-export default StatCounter;
+export const StatCounter = AnimatedCounter;
+
+export default AnimatedCounter;
