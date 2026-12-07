@@ -1,115 +1,110 @@
-# The Angaar Labs
+# Angaar Labs - PS GX | Team 15
 
-A React/Vite agency website with an Express API and MongoDB-backed portfolio and contact enquiries.
-Portfolio seed records are clearly labeled demonstration concepts, not client work or claimed business results.
+## Team
 
-## Requirements
+| Name | Roll No. | GitHub | Primary responsibility |
+| --- | --- | --- | --- |
+| Ishaan | 2415000703 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Frontend and backend |
+| Sudarshan Agrawal | 2415001603 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Backend |
+| Jeetesh Thakur | 2415000731 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Frontend |
+| Himanshu Upadhyay | 2415000692 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Frontend |
 
-- Node.js 18 or newer
-- MongoDB (local or MongoDB Atlas)
+## Live Links
 
-## Setup
+- Frontend: https://btech-icp-ib-sa-ps15.vercel.app
+- Backend: https://btech-icp-ib-sa-ps15.onrender.com
 
-Install dependencies from the repository root:
+## Tech Stack
 
-```sh
-npm --prefix server install
-npm --prefix client install
+React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Mongoose, JWT
+
+## Features
+
+- [x] Responsive agency website
+- [x] Public Home, About, Story, Services, Work, Project, Contact, and Admin routes
+- [x] Published project listing with industry filters and pagination
+- [x] Published project case study pages
+- [x] Contact enquiry submission stored in MongoDB
+- [x] Administrator login using JWT and an httpOnly cookie
+- [x] Protected administrator dashboard
+- [ ] Project and enquiry management UI (not implemented)
+
+## Architecture
+
+The React/Vite frontend communicates with an Express REST API. The API validates requests,
+uses MongoDB with Mongoose for persistence, and authenticates administrators with JWT cookies.
+
+```text
+Browser
+  |
+  | HTTP/JSON
+  v
+React Vite Client
+  |
+  | /api/v1
+  v
+Express API
+  |
+  | Mongoose
+  v
+MongoDB
 ```
 
-Create local environment files from the examples:
+## Local Setup
+
+1. Clone the repository:
+
+```sh
+git clone https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15.git
+cd Btech_ICP_IB_SA_PS15
+```
+
+2. Install dependencies and copy environment examples:
 
 ```powershell
+npm --prefix server install
+npm --prefix client install
 Copy-Item server/.env.example server/.env
 Copy-Item client/.env.example client/.env
 ```
 
-Set `MONGODB_URI` in `server/.env`. For a local MongoDB instance, a starting value is:
+3. Set `MONGODB_URI` and `JWT_SECRET` in `server/.env`.
 
-```text
-MONGODB_URI=mongodb://127.0.0.1:27017/angaar_labs
-```
-
-The API waits for a successful MongoDB connection before listening. `CLIENT_URL` defaults to
-`http://localhost:5173`, and the frontend API base defaults to `/api/v1` if
-`VITE_API_BASE_URL` is unset.
-
-## Run locally
-
-Start the API in one terminal:
+4. Start the backend:
 
 ```sh
 npm --prefix server run dev
 ```
 
-Seed the administrator account:
+5. Seed the administrator and start the frontend:
 
 ```sh
 npm --prefix server run seed
-```
-
-Optionally populate the database with published concept projects:
-
-```sh
-npm --prefix server run seed:projects
-```
-
-Run the frontend in another terminal:
-
-```sh
 npm --prefix client run dev
 ```
 
-Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
-Never commit local `.env` files or real database credentials.
+Open `http://localhost:5173`.
 
-## Public routes
+## Test Credentials
 
-- `/` - Home
-- `/about` - About the studio
-- `/story` - Studio story and principles
-- `/services` - Services
-- `/work` - Published projects, industry filters, and pagination
-- `/work/:slug` - Published project case study
-- `/contact` - Contact form
-
-## API
-
-All endpoints use the `/api/v1` prefix and a JSON response envelope.
-
-- `GET /api/v1/health` - API and database status
-- `GET /api/v1/projects` - Published projects (`industry`, `featured`, `page`, and `limit` query parameters)
-- `GET /api/v1/projects/:slug` - A published project by slug
-- `POST /api/v1/enquiries` - Validate and persist a private contact enquiry
-
-Enquiries are stored in MongoDB only. The application does not send email or expose enquiry-list APIs.
-
-## Admin authentication
-
-The admin login uses a JWT in an httpOnly cookie. The cookie is scoped to the configured client
-origin and is not readable by browser JavaScript. Login attempts are limited to 10 per 15 minutes.
-There is no public signup or admin management UI.
-
-Set `JWT_SECRET` to a unique random value of at least 32 characters before starting the API.
-Set the `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` values used to seed the only admin.
-Development defaults are provided in `.env.example`; change the demo password before use and do not
-use demo credentials or secrets in production. Keep `AUTH_COOKIE_MAX_AGE_MS` aligned with
-`JWT_EXPIRES_IN`. `AUTH_COOKIE_SAME_SITE=none` is only supported in production HTTPS deployments.
-
-Seed or update the administrator:
-
-```sh
-npm --prefix server run seed
+```text
+Admin Name: Angaar Labs Admin
+Admin Email: admin@demo.com
+Admin Password: AngaarAdmin2026
+Role: admin
 ```
 
-Admin endpoints:
+## API Documentation
 
-- `POST /api/v1/auth/login` - Validate credentials and set the httpOnly cookie
-- `POST /api/v1/auth/logout` - Clear the auth cookie
-- `GET /api/v1/auth/me` - Return the authenticated ADMIN identity
+All endpoints use the `/api/v1` prefix.
 
-The client has `/admin/login` and a protected `/admin` placeholder dashboard. Project and enquiry
-management remain out of scope.
+- `GET /api/v1/health` - API and database status
+- `POST /api/v1/auth/login` - Log in and set the administrator cookie
+- `POST /api/v1/auth/logout` - Clear the administrator cookie
+- `GET /api/v1/auth/me` - Get the authenticated administrator
+- `GET /api/v1/projects` - List published projects
+- `GET /api/v1/projects/:slug` - Get a published project by slug
+- `POST /api/v1/enquiries` - Submit a contact enquiry
 
 ## Checks
 
