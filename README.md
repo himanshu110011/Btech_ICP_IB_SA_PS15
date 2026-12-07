@@ -4,7 +4,7 @@
 
 | Name | Roll No. | GitHub | Primary responsibility |
 | --- | --- | --- | --- |
-| Ishaan | 2415000703 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Frontend and backend |
+| Ishaan Varshney | 2415000703 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Frontend and backend |
 | Sudarshan Agrawal | 2415001603 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Backend |
 | Jeetesh Thakur | 2415000731 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Frontend |
 | Himanshu Upadhyay | 2415000692 | [Repository](https://github.com/himanshu110011/Btech_ICP_IB_SA_PS15) | Frontend |
