@@ -13,7 +13,7 @@
 
 - Frontend: https://btech-icp-ib-sa-ps15.vercel.app
 - Backend: https://btech-icp-ib-sa-ps15.onrender.com
-
+- Demo Video: https://drive.google.com/file/d/1ulpO-KTZLcBHcgvQofAWo76W54HehRGQ/view?usp=sharing
 ## Tech Stack
 
 React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Mongoose, JWT
